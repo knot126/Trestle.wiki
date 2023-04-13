@@ -22,7 +22,7 @@ The entry for each file:
 | Type/Size | Name | Description |
 | -- | -- | -- |
 | `string` | `file_name` | The name of the file as an inline `NUL` terminated string |
-| `uint32_t` | `file_length` | The number of files in the archive |
+| `uint32_t` | `file_length` | The length of the file |
 | `uint32_t` | `entry_start` | Offset from the start of the hive to the file data |
 | `uint16_t` | `flags` | Flags assocaited with the file |
 

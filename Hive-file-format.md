@@ -56,6 +56,6 @@ enum {
     HV_ENCRYPT_NONE = 0,
     HV_ENCRYPT_SEA2 = 1,
     HV_ENCRYPT_CHACHA20 = 2,
-    HV_ENCRYPT_AES256 = 3,
+    HV_ENCRYPT_AES256_CTR = 3,
 };
 ```

@@ -24,18 +24,38 @@ The entry for each file:
 | `string` | `file_name` | The name of the file as an inline `NUL` terminated string |
 | `uint32_t` | `file_length` | The length of the file |
 | `uint32_t` | `entry_start` | Offset from the start of the hive to the file data |
-| `uint16_t` | `flags` | Flags assocaited with the file |
-
-Then everything is followed by the file data.
+| `uint8_t:2` | `method` | Method of compression (upper 2 bits) |
+| `uint8_t:2` | `encryption` | Method of compression (mid 2 bits) |
+| `uint8_t:4` | `flags` | Flags assocaited with the file (lower 4 bits) |
 
 ### Flags
 
 ```c
 enum {
-    HV_ALWAYS_ENABLED = (1 << 0),
-    HV_ENCRYPTED_SEA2 = (1 << 1),
-    HV_ENCRYPTED_CHACHA20 = (1 << 2),
-    HV_COMPRESSED = (1 << 3),
-    
+    HV_FLAG_RESERVED1 = (1 << 0),
+    HV_FLAG_RESERVED2 = (1 << 1),
+    HV_FLAG_RESERVED3 = (1 << 2),
+    HV_FLAG_RESERVED4 = (1 << 3),
+};
+```
+
+### Methods
+
+```c
+enum {
+    HV_METHOD_UNCOMPRESSED = 0,
+    HV_METHOD_LMZA = 1,
+    HV_METHOD_USHORT_RLE = 2,
+};
+```
+
+### Encryption
+
+```c
+enum {
+    HV_ENCRYPT_NONE = 0,
+    HV_ENCRYPT_SEA2 = 1,
+    HV_ENCRYPT_CHACHA20 = 2,
+    HV_ENCRYPT_AES256 = 3,
 };
 ```

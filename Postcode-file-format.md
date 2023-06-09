@@ -1,4 +1,6 @@
-Hive files are a container (archive) format for game assets, similar in design to ZIP but made for Trestle.
+Postcode files are a container (archive) format for game assets, similar in design to ZIP but made for Trestle.
+
+They are named after the very unwise mistranslation of "ZIP file" to "postcode file" in UK English versions of Windows 11 during mid-2023.
 
 ## Format
 

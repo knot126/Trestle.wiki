@@ -1,6 +1,4 @@
-Postcode files are a container (archive) format for game assets, similar in design to ZIP but made for Trestle.
-
-They are named after the very unwise mistranslation of "ZIP file" to "postcode file" in UK English versions of Windows 11 during mid-2023.
+**Trestle Packs** (`.tpk`) or **Bundle** (`.bundle`) files are a container (archive) format for game assets, similar in design to ZIP but made for Trestle.
 
 ## Format
 
@@ -17,7 +15,7 @@ Starting at `EOF - sizeof(MainHeader)`:
 | `uint32_t` | `file_count` | The number of files in the archive |
 | `uint32_t` | `entry_start` | Offset from the start of the hive to the file entry list |
 | `uint32_t` | `extra` | Offset from the start of the file to the extra data chunk |
-| `uint32_t` | `identifier` | Always the value `"HIVE"` |
+| `uint32_t` | `identifier` | Always the value `"Trpk"` |
 
 The entry for each file:
 
@@ -34,10 +32,10 @@ The entry for each file:
 
 ```c
 enum {
-    PCZ_FLAG_SIGNED = (1 << 0),
-    PCZ_FLAG_COMMENT = (1 << 1),
-    PCZ_FLAG_RESERVED3 = (1 << 2),
-    PCZ_FLAG_RESERVED4 = (1 << 3),
+    TR_BUNDLE_FLAG_RESERVED1 = (1 << 0),
+    TR_BUNDLE_FLAG_RESERVED2 = (1 << 1),
+    TR_BUNDLE_FLAG_RESERVED3 = (1 << 2),
+    TR_BUNDLE_FLAG_RESERVED4 = (1 << 3),
 };
 ```
 
@@ -45,9 +43,7 @@ enum {
 
 ```c
 enum {
-    PCZ_METHOD_UNCOMPRESSED = 0,
-    PCZ_METHOD_LMZA = 1,
-    PCZ_METHOD_USHORT_RLE = 2,
+    TR_BUNDLE_METHOD_UNCOMPRESSED = 0,
 };
 ```
 
@@ -55,9 +51,8 @@ enum {
 
 ```c
 enum {
-    PCZ_ENCRYPT_NONE = 0,
-    PCZ_ENCRYPT_SEA2 = 1,
-    PCZ_ENCRYPT_CHACHA20 = 2,
-    PCZ_ENCRYPT_AES256_CTR = 3,
+    TR_BUNDLE_ENCRYPT_NONE = 0,
+    TR_BUNDLE_ENCRYPT_SEA2 = 1,
+    TR_BUNDLE_ENCRYPT_CHACHA20 = 2,
 };
 ```

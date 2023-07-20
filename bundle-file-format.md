@@ -102,6 +102,13 @@ Hopefully obviously, the header and extra data cannot be encrypted as they are u
 | `uint32_t` | `length` | The amount of data that is encrypted |
 | `byte_t[]` | `nonce` | The nonce used for this encryption |
 
+#### Types
+
+| Type | ID | Nonce size | Security level |
+| -- | -- | -- | -- |
+| `TR_BUNDLE_ENCRYPTION_TYPE_SEA2` | `1` | N/A | N/A |
+| `TR_BUNDLE_ENCRYPTION_TYPE_CHACHA20` | `2` | 64-bits | 256-bits |
+
 ### Extra Data: Section encryption key
 
 This is used to proivde the encryption key. This can be useful to obfuscate the contents of the bundle while still letting it be playable. If this is not provided and the bundle is encrypted, it will attempt to load from the local mechine and if that doesn't work, the user will be prompted for a password to use the bundle.
@@ -110,6 +117,7 @@ The intended use case is for you to lock bundles to local mechines in order to p
 
 | Type/Size | Name | Description |
 | -- | -- | -- |
+| `uint32_t` | `id` | ID of the section we have the key for |
 | `byte_t[]` | `key` | Encryption key data |
 
 ### Extra Data: Digital signature

@@ -131,5 +131,5 @@ Contains info about the hash function to use for file hashes.
 | Type/Size | Name | Description |
 | -- | -- | -- |
 | `uint64_t` | `created` | Time this archive was created |
-| `uint64_t` | `version` | The Trestle version |
+| `uint32_t` | `version` | The Trestle version |
 | `string` | `utility` | The tool used to create the bundle |

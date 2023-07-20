@@ -29,8 +29,7 @@ The entry for each file:
 | `uint8_t:2` | `method` | Method of compression (upper 2 bits) |
 | `uint8_t:2` | `encryption` | [DEPRECATED] Method of encryption (mid 2 bits) |
 | `uint8_t:4` | `flags` | Flags assocaited with the file (lower 4 bits) |
-| `byte_t[]` | `hash` | Hash or MAC of the file (length given in extra options, zero if no extra options) |
-| `byte_t[]` | `nonce` | Nonce for the file (length given in extra options, zero if no extra options) |
+| `byte_t[]` | `hash` | Hash of the file (length given in extra options, zero if no extra options) |
 
 #### Flags
 
@@ -52,6 +51,8 @@ enum {
 ```
 
 #### Encryption
+
+> **Note**: We have decided not to support encryption for individual files. All encryption is now done using section encryption.
 
 ```c
 enum {
@@ -96,8 +97,10 @@ Hopefully obviously, the header and extra data cannot be encrypted as they are u
 | Type/Size | Name | Description |
 | -- | -- | -- |
 | `uint32_t` | `id` | The ID of the section encryption |
+| `uint32_t` | `type` | Type of encryption used |
 | `uint32_t` | `offset` | Start of encrypted data |
 | `uint32_t` | `length` | The amount of data that is encrypted |
+| `byte_t[]` | `nonce` | The nonce used for this encryption |
 
 ### Extra Data: Section encryption key
 
@@ -118,6 +121,12 @@ Contains the digital signature. Note that the digital signature signs the file i
 | `uint32_t` | `type` | The type of digital signature to use |
 | `byte_t[]` | `signature` | Digital signature data, length depending on algorithm |
 
+#### Types
+
+| Type | ID | Size | Security level |
+| -- | -- | -- | -- |
+| `TR_BUNDLE_DIGITAL_SIGNATURE_TYPE_UKNOWN` | `1` | ?? | ?? |
+
 ### Extra Data: Hash function info
 
 Contains info about the hash function to use for file hashes.
@@ -125,6 +134,15 @@ Contains info about the hash function to use for file hashes.
 | Type/Size | Name | Description |
 | -- | -- | -- |
 | `uint32_t` | `type` | The type of hash function to use |
+
+#### Type
+
+| Type | ID | Size | Security level | Allowed with Digital Signature Info |
+| -- | -- | -- | -- | -- |
+| `TR_BUNDLE_HASH_FUNCTION_CHECKSUM_DJB2` | `1` | 4 B | 16-bits | No |
+| `TR_BUNDLE_HASH_FUNCTION_SHA3_256` | `3` | 32 B | 128-bits | Yes |
+| `TR_BUNDLE_HASH_FUNCTION_SHA3_384` | `4` | 48 B | 192-bits | Yes |
+| `TR_BUNDLE_HASH_FUNCTION_SHA3_512` | `5` | 64 B | 256-bits | Yes |
 
 ### Extra Data: Metadata
 

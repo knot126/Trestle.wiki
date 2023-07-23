@@ -26,8 +26,7 @@ The entry for each file:
 | `string` | `file_name` | The name of the file as an inline `NUL` terminated string |
 | `uint32_t` | `file_length` | The length of the file |
 | `uint32_t` | `entry_start` | Offset from the start of the hive to the file data |
-| `uint8_t:2` | `method` | Method of compression (upper 2 bits) |
-| `uint8_t:2` | `encryption` | [DEPRECATED] Method of encryption (mid 2 bits) |
+| `uint8_t:4` | `compression` | Method of compression (upper 2 bits) |
 | `uint8_t:4` | `flags` | Flags assocaited with the file (lower 4 bits) |
 | `byte_t[]` | `hash` | Hash of the file (length given in extra options, zero if no extra options) |
 

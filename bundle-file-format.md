@@ -15,7 +15,7 @@ Starting at `EOF - sizeof(MainHeader)`:
 | `uint32_t` | `file_count` | The number of files in the archive |
 | `uint32_t` | `entry_start` | Offset from the start of the hive to the file entry list |
 | `uint32_t` | `extra_start` | Offset from the start of the file to the extra data chunk |
-| `uint32_t` | `identifier` | Always the value `'Trpk'` (may be `'Hive'` for hive files) |
+| `uint32_t` | `magic` | Always the value `'Trpk'` (may be `'Hive'` for hive files) |
 
 ### File entries
 

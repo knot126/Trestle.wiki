@@ -49,25 +49,13 @@ enum {
 };
 ```
 
-#### Encryption
-
-> **Note**: We have decided not to support encryption for individual files. All encryption is now done using section encryption.
-
-```c
-enum {
-    TR_BUNDLE_ENCRYPT_NONE = 0,
-    TR_BUNDLE_ENCRYPT_SEA2 = 1,
-    TR_BUNDLE_ENCRYPT_CHACHA20 = 2,
-};
-```
-
 ### Extra data header
 
 | Type/Size | Name | Description |
 | -- | -- | -- |
 | `uint32_t` | `count` | Number of extra data entries |
 
-### Extra data entry
+### Extra data entry base
 
 | Type/Size | Name | Description |
 | -- | -- | -- |
@@ -146,10 +134,15 @@ Contains info about the hash function to use for file hashes.
 
 | Type | ID | Size | Security level | Allowed with Digital Signature Info |
 | -- | -- | -- | -- | -- |
-| `TR_BUNDLE_HASH_FUNCTION_CHECKSUM_DJB2` | `1` | 4 B | 16-bits | No |
+| `TR_BUNDLE_HASH_FUNCTION_CHECKSUM_DJB2_32` | `1` | 4 B | 16-bits | No |
 | `TR_BUNDLE_HASH_FUNCTION_SHA3_256` | `3` | 32 B | 128-bits | Yes |
 | `TR_BUNDLE_HASH_FUNCTION_SHA3_384` | `4` | 48 B | 192-bits | Yes |
 | `TR_BUNDLE_HASH_FUNCTION_SHA3_512` | `5` | 64 B | 256-bits | Yes |
+| `TR_BUNDLE_HASH_FUNCTION_SHA2_512_256` | `6` | 32 B | 128-bits | No \* |
+
+\* Requirement does not apply to third party engines.
+
+> **Note**: SHA3-384 is the recommended algorithm for hashing.
 
 ### Extra Data: Metadata
 

@@ -60,7 +60,7 @@ enum {
 | Type/Size | Name | Description |
 | -- | -- | -- |
 | `uint32_t` | `type` | Type of extra data |
-| `uint32_t` | `size` | Size of the extra data (does not include this header) |
+| `uint32_t` | `size` | Size of the extra data entry, not including this |
 
 #### Types
 
